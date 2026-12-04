@@ -1,0 +1,53 @@
+/* 공용실 예약 현황 — 앱 예약 화면 형식 */
+.rv{padding:8px 0 30px}
+.rv .wrap{max-width:760px}
+.rv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 18px}
+.rv-head h1{font-size:clamp(28px,5vw,36px);font-weight:900}
+.rv-tools{display:flex;gap:8px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--f);padding:11px 15px;border-radius:999px;background:var(--soft);color:var(--ink);border:0;text-decoration:none;cursor:pointer}
+.pill-btn.dark{background:var(--ink);color:#fff}
+.pill-btn:hover{filter:brightness(.96)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:92px;background:none;border:0;border-bottom:3px solid transparent;padding:10px 10px 13px;font:700 15px/1.2 var(--f);color:var(--ink4);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tab .ti{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px;color:var(--ink4)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab[aria-selected="true"] .ti{background:var(--red-w);color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.site-sel{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-right:auto}
+.site-sel b{width:24px;height:24px;border-radius:6px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px}
+.date-sel{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:5px 6px;font-weight:700;font-size:15px}
+.date-sel #dateLabel{padding:0 8px;min-width:12.5em;text-align:center;font-variant-numeric:tabular-nums}
+.dnav{width:32px;height:32px;border-radius:50%;border:0;background:var(--paper);font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.cnt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 2px 8px;color:var(--ink3);font-weight:600;font-size:15px}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink3)}
+.lg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-left:6px}
+.lg .b{background:#dcdfe4}.lg .c{background:repeating-linear-gradient(135deg,#e7e9ed 0 3px,#fff 3px 6px);border:1px solid #e1e4e8}.lg .n{width:2px;height:12px;background:var(--red);border-radius:0}
+
+.rcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 20px 16px;margin-top:12px}
+.rtop{display:flex;gap:16px;align-items:center}
+.thumb{width:84px;height:84px;border-radius:14px;overflow:hidden;flex:none;background:var(--soft);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ico{font-size:30px;color:var(--ink3)}
+.rname{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.rchips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.rchips span{font-size:13px;font-weight:700;background:var(--soft);padding:6px 10px;border-radius:999px;color:var(--ink2)}
+.ruse{margin-top:6px;font-size:13.5px;color:var(--ink3)}
+.tl{margin-top:16px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tl-in{position:relative;height:108px}
+.tl-h{position:absolute;top:0;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;padding-left:5px;border-left:1.5px solid #c9cdd3;height:100%}
+.tl-t{position:absolute;bottom:0;height:46px;border-left:1px solid #dde0e5}
+.tl-t.half{height:30px}
+.blk{position:absolute;top:30px;height:52px;border-radius:7px;background:#dcdfe4;font-size:12px;font-weight:700;color:var(--ink2);padding:6px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.35}
+.blk small{display:block;font-weight:600;color:var(--ink3);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.blk.clean{background:repeating-linear-gradient(135deg,#e9ebef 0 4px,#fff 4px 8px);border:1px solid #e1e4e8;color:var(--ink4);font-weight:600;padding:6px 4px}
+.blk.free{background:none;border:1.5px dashed #d3d7dd;color:var(--ink4);font-weight:600;display:flex;align-items:center;justify-content:center}
+.now{position:absolute;top:16px;bottom:0;width:2px;background:var(--red)}
+.now::before{content:"";position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.empty{margin-top:8px;font-size:13.5px;color:var(--ink3)}
+.demo{margin-top:12px;background:var(--red-w);color:var(--red-d);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+.fab{position:fixed;right:max(18px,calc(50% - 360px));bottom:84px;z-index:55;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:17px 24px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}
+@media(min-width:481px){.fab{bottom:28px}}
+.mbar{display:none!important}
+.rv-tools .pill-btn{white-space:nowrap}
+@media(max-width:480px){.rv-head{flex-wrap:wrap}.rv-head h1{font-size:28px}.fab{bottom:20px;padding:15px 20px;font-size:15px}}
