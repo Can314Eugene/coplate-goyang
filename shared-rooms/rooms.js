@@ -4,7 +4,7 @@
   const ROOMS = window.ROOMS || [];
   const ICON = {packing:'▣', dry:'◌', wet:'≋'};
   const DAYS = ['일','월','화','수','목','금','토'];
-  let data = {open:'06:00', close:'24:00', cleanMin:15, bookings:[]};
+  let data = {open:'06:00', close:'24:00', cleanMin:0, bookings:[]};
   let cur = new Date(); cur.setHours(0,0,0,0);
   let room = 'all';
   let demo = /[?&]demo=1/.test(location.search);
@@ -30,7 +30,7 @@
   function render(){
     $('#dateLabel').textContent = cur.getFullYear()+'년 '+(cur.getMonth()+1)+'월 '+cur.getDate()+'일 · '+DAYS[cur.getDay()]+'요일';
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.room===room ? 'true':'false'));
-    const open = toMin(data.open), close = toMin(data.close), clean = data.cleanMin||15;
+    const open = toMin(data.open), close = toMin(data.close), clean = data.cleanMin ?? 0;   // 0 = 세척은 예약 시간 안에
     const day = ymd(cur);
     const all = (demo ? demoBookings(cur) : data.bookings).filter(b => b.date===day);
     const list = ROOMS.filter(r => room==='all' || r.id===room);
@@ -50,7 +50,7 @@
       bs.forEach(b => {
         const s = toMin(b.start), e = toMin(b.end);
         tl += '<div class="blk" style="left:'+((s-open)/60*PX+2)+'px;width:'+Math.max(((e-s)/60*PX-4),20)+'px" title="'+esc(b.unit+' '+b.start+'–'+b.end+' '+(b.memo||''))+'">'+esc(b.unit)+' · '+b.start+'–'+b.end+'<small>'+esc(b.memo||'')+'</small></div>';
-        tl += '<div class="blk clean" style="left:'+((e-open)/60*PX+2)+'px;width:'+(clean/60*PX-4)+'px" title="세척·소독 '+clean+'분"></div>';
+        if(clean>0) tl += '<div class="blk clean" style="left:'+((e-open)/60*PX+2)+'px;width:'+(clean/60*PX-4)+'px" title="세척·소독 '+clean+'분"></div>';
       });
       if(isToday && nowMin>=open && nowMin<=close) tl += '<div class="now" style="left:'+((nowMin-open)/60*PX)+'px" aria-label="지금"></div>';
       const thumb = r.img ? '<img src="../'+r.img+'" alt="'+esc(r.img_alt)+'" loading="lazy">' : '<span class="ico" aria-hidden="true">'+ICON[r.id]+'</span>';

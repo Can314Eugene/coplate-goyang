@@ -51,3 +51,4 @@
 .mbar{display:none!important}
 .rv-tools .pill-btn{white-space:nowrap}
 @media(max-width:480px){.rv-head{flex-wrap:wrap}.rv-head h1{font-size:28px}.fab{bottom:20px;padding:15px 20px;font-size:15px}}
+.thumb img[src*="prep-room-dry"]{object-position:center 88%}
